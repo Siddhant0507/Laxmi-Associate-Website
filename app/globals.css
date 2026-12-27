@@ -43,7 +43,8 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 6rem;
+    /* Height of the sticky header (h-20 + 1px border): sections stop just below it */
+    scroll-padding-top: calc(5rem + 1px);
   }
 
   body {

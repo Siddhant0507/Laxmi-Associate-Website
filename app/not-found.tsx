@@ -1,4 +1,5 @@
 import { ButtonLink, Container, Eyebrow } from "@/components/ui/primitives";
+import { sectionHref } from "@/lib/site";
 
 export default function NotFound() {
   return (
@@ -13,7 +14,7 @@ export default function NotFound() {
           </p>
           <div className="mt-10 flex flex-wrap justify-center gap-4">
             <ButtonLink href="/">Back to Home</ButtonLink>
-            <ButtonLink href="/contact" variant="outline" arrow={false}>Contact Us</ButtonLink>
+            <ButtonLink href={sectionHref("contact")} variant="outline" arrow={false}>Contact Us</ButtonLink>
           </div>
         </div>
       </Container>

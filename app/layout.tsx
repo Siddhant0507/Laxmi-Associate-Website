@@ -85,7 +85,7 @@ const organizationJsonLd = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en-IN" className={`${inter.variable} ${cormorant.variable} h-full`}>
+    <html lang="en-IN" data-scroll-behavior="smooth" className={`${inter.variable} ${cormorant.variable} h-full`}>
       <body className="flex min-h-full flex-col">
         <script
           type="application/ld+json"

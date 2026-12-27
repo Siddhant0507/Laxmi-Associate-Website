@@ -1,5 +1,6 @@
 import { ButtonLink, Container } from "@/components/ui/primitives";
 import { Reveal } from "@/components/ui/Reveal";
+import { sectionHref } from "@/lib/site";
 
 export function CtaBand({
   title = "Planning a project? Let’s begin with what your site allows.",
@@ -23,8 +24,8 @@ export function CtaBand({
                 <p className="mt-5 text-base leading-relaxed text-sand/75 sm:text-lg">{text}</p>
               </div>
               <div className="flex flex-wrap gap-4">
-                <ButtonLink href="/contact" variant="light">Book a Consultation</ButtonLink>
-                <ButtonLink href="/services" variant="ghost" arrow={false}>View Services</ButtonLink>
+                <ButtonLink href={sectionHref("contact")} variant="light">Book a Consultation</ButtonLink>
+                <ButtonLink href={sectionHref("services")} variant="ghost" arrow={false}>View Services</ButtonLink>
               </div>
             </div>
           </div>

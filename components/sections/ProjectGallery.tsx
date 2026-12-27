@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { workCategories, workItems, type WorkCategory } from "@/lib/content";
 import { ArchVisual } from "@/components/ui/ArchVisual";
+import { Icon } from "@/components/ui/Icon";
 
 type Filter = "all" | WorkCategory;
 
@@ -19,6 +20,13 @@ export function ProjectGallery() {
 
   return (
     <div>
+      <div className="mb-12 flex items-start gap-4 border border-dashed border-gold/50 bg-ivory px-5 py-4 text-sm leading-relaxed text-stone">
+        <Icon name="report" size={20} className="mt-0.5 shrink-0 text-gold-deep" />
+        <p>
+          The visuals below are placeholder drawings. Photographs and drawings of the
+          firm&apos;s own projects will replace them as they are added.
+        </p>
+      </div>
       <div role="tablist" aria-label="Filter work by category" className="flex flex-wrap gap-2">
         {filters.map((f) => {
           const active = f.id === filter;

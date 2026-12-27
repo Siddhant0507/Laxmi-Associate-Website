@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { Container } from "@/components/ui/primitives";
-import { Icon } from "@/components/ui/Icon";
 import { PageHero } from "@/components/sections/PageHero";
 import { ProjectGallery } from "@/components/sections/ProjectGallery";
 import { CtaBand } from "@/components/sections/CtaBand";
@@ -25,13 +24,6 @@ export default function ProjectsPage() {
 
       <section className="py-20 lg:py-28" aria-label="Project gallery">
         <Container>
-          <div className="mb-12 flex items-start gap-4 border border-dashed border-gold/50 bg-ivory px-5 py-4 text-sm leading-relaxed text-stone">
-            <Icon name="report" size={20} className="mt-0.5 shrink-0 text-gold-deep" />
-            <p>
-              The visuals below are placeholder drawings. Photographs and drawings of the
-              firm&apos;s own projects will replace them as they are added.
-            </p>
-          </div>
           <ProjectGallery />
         </Container>
       </section>

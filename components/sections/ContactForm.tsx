@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type FormEvent, type ReactNode } from "react";
+import { useId, useState, type FormEvent, type ReactNode } from "react";
 import { site, whatsappHref } from "@/lib/site";
 import { services } from "@/lib/content";
 import { Icon } from "@/components/ui/Icon";
@@ -81,6 +81,7 @@ function compose(f: Fields) {
 }
 
 export function ContactForm() {
+  const uid = useId();
   const [fields, setFields] = useState<Fields>(empty);
   const [errors, setErrors] = useState<Errors>({});
   const [status, setStatus] = useState<"idle" | "sent" | "unconfigured">("idle");
@@ -118,30 +119,30 @@ export function ContactForm() {
   };
 
   return (
-    <form onSubmit={onSubmit} noValidate className="space-y-6" aria-describedby="form-note">
+    <form onSubmit={onSubmit} noValidate className="space-y-6" aria-describedby={`${uid}-note`}>
       <div className="grid gap-6 sm:grid-cols-2">
-        <Field label="Full name" required error={errors.name} id="cf-name">
-          <input id="cf-name" name="name" autoComplete="name" value={fields.name} onChange={update("name")} className={inputClass(errors.name)} aria-invalid={!!errors.name} aria-describedby={errors.name ? "cf-name-error" : undefined} />
+        <Field label="Full name" required error={errors.name} id={`${uid}-name`}>
+          <input id={`${uid}-name`} name="name" autoComplete="name" value={fields.name} onChange={update("name")} className={inputClass(errors.name)} aria-invalid={!!errors.name} aria-describedby={errors.name ? `${uid}-name-error` : undefined} />
         </Field>
-        <Field label="Phone" error={errors.phone} id="cf-phone">
-          <input id="cf-phone" name="phone" type="tel" autoComplete="tel" inputMode="tel" value={fields.phone} onChange={update("phone")} className={inputClass(errors.phone)} aria-invalid={!!errors.phone} aria-describedby={errors.phone ? "cf-phone-error" : undefined} />
+        <Field label="Phone" error={errors.phone} id={`${uid}-phone`}>
+          <input id={`${uid}-phone`} name="phone" type="tel" autoComplete="tel" inputMode="tel" value={fields.phone} onChange={update("phone")} className={inputClass(errors.phone)} aria-invalid={!!errors.phone} aria-describedby={errors.phone ? `${uid}-phone-error` : undefined} />
         </Field>
-        <Field label="Email" error={errors.email} id="cf-email">
-          <input id="cf-email" name="email" type="email" autoComplete="email" value={fields.email} onChange={update("email")} className={inputClass(errors.email)} aria-invalid={!!errors.email} aria-describedby={errors.email ? "cf-email-error" : undefined} />
+        <Field label="Email" error={errors.email} id={`${uid}-email`}>
+          <input id={`${uid}-email`} name="email" type="email" autoComplete="email" value={fields.email} onChange={update("email")} className={inputClass(errors.email)} aria-invalid={!!errors.email} aria-describedby={errors.email ? `${uid}-email-error` : undefined} />
         </Field>
-        <Field label="Project location" id="cf-location">
-          <input id="cf-location" name="location" placeholder="Area / village, taluka" value={fields.location} onChange={update("location")} className={inputClass()} />
+        <Field label="Project location" id={`${uid}-location`}>
+          <input id={`${uid}-location`} name="location" placeholder="Area / village, taluka" value={fields.location} onChange={update("location")} className={inputClass()} />
         </Field>
-        <Field label="Planning authority" id="cf-authority">
-          <select id="cf-authority" name="authority" value={fields.authority} onChange={update("authority")} className={inputClass()}>
+        <Field label="Planning authority" id={`${uid}-authority`}>
+          <select id={`${uid}-authority`} name="authority" value={fields.authority} onChange={update("authority")} className={inputClass()}>
             <option value="">Select (optional)</option>
             {authorities.map((a) => (
               <option key={a} value={a}>{a}</option>
             ))}
           </select>
         </Field>
-        <Field label="Service required" id="cf-service">
-          <select id="cf-service" name="service" value={fields.service} onChange={update("service")} className={inputClass()}>
+        <Field label="Service required" id={`${uid}-service`}>
+          <select id={`${uid}-service`} name="service" value={fields.service} onChange={update("service")} className={inputClass()}>
             <option value="">Select (optional)</option>
             {services.map((s) => (
               <option key={s.id} value={s.title}>{s.title}</option>
@@ -150,8 +151,8 @@ export function ContactForm() {
         </Field>
       </div>
 
-      <Field label="Tell us about your project" required error={errors.message} id="cf-message">
-        <textarea id="cf-message" name="message" rows={5} value={fields.message} onChange={update("message")} placeholder="Plot size, road width, intended use, current stage of approvals…" className={`${inputClass(errors.message)} resize-y`} aria-invalid={!!errors.message} aria-describedby={errors.message ? "cf-message-error" : undefined} />
+      <Field label="Tell us about your project" required error={errors.message} id={`${uid}-message`}>
+        <textarea id={`${uid}-message`} name="message" rows={5} value={fields.message} onChange={update("message")} placeholder="Plot size, road width, intended use, current stage of approvals…" className={`${inputClass(errors.message)} resize-y`} aria-invalid={!!errors.message} aria-describedby={errors.message ? `${uid}-message-error` : undefined} />
       </Field>
 
       <div className="flex flex-col gap-3 sm:flex-row">
@@ -179,7 +180,7 @@ export function ContactForm() {
         ) : null}
       </div>
 
-      <p id="form-note" className="text-xs leading-relaxed text-stone/80">
+      <p id={`${uid}-note`} className="text-xs leading-relaxed text-stone/80">
         Fields marked * are required. Your details are used only to respond to your enquiry.
       </p>
     </form>

@@ -1,7 +1,7 @@
-import Link from "next/link";
 import { cacheLife } from "next/cache";
-import { nav, site, telHref, whatsappHref, PLACEHOLDER } from "@/lib/site";
+import { nav, sectionHref, site, telHref, whatsappHref, PLACEHOLDER } from "@/lib/site";
 import { featuredServiceIds, services } from "@/lib/content";
+import { HashLink } from "@/components/ui/HashLink";
 import { Icon } from "@/components/ui/Icon";
 import { Logo } from "./Logo";
 
@@ -26,23 +26,23 @@ export async function Footer() {
               Architectural design, planning and approval consultancy for projects
               across Maharashtra — guided by the regulations that apply to each site.
             </p>
-            <Link
-              href="/contact"
+            <HashLink
+              href={sectionHref("contact")}
               className="mt-8 inline-flex items-center gap-2 border-b border-gold/50 pb-1 text-sm text-white transition-colors hover:border-gold hover:text-gold"
             >
               Start a conversation
               <Icon name="arrowRight" size={15} />
-            </Link>
+            </HashLink>
           </div>
 
           <nav aria-label="Footer" className="lg:col-span-2">
             <h2 className="text-xs font-medium uppercase tracking-[0.25em] text-gold">Explore</h2>
             <ul className="mt-6 space-y-3 text-sm">
-              {[...nav, { href: "/contact", label: "Contact" }].map((item) => (
-                <li key={item.href}>
-                  <Link href={item.href} className="text-sand/70 transition-colors hover:text-white">
+              {nav.map((item) => (
+                <li key={item.id}>
+                  <HashLink href={sectionHref(item.id)} className="text-sand/70 transition-colors hover:text-white">
                     {item.label}
-                  </Link>
+                  </HashLink>
                 </li>
               ))}
             </ul>
@@ -53,12 +53,12 @@ export async function Footer() {
             <ul className="mt-6 space-y-3 text-sm">
               {footerServices.map((s) => (
                 <li key={s.id}>
-                  <Link
+                  <HashLink
                     href={`/services#${s.id}`}
                     className="text-sand/70 transition-colors hover:text-white"
                   >
                     {s.title}
-                  </Link>
+                  </HashLink>
                 </li>
               ))}
             </ul>

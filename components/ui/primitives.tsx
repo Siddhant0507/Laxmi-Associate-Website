@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { ComponentProps, ReactNode } from "react";
+import { HashLink } from "./HashLink";
 import { Icon } from "./Icon";
 
 export function Container({
@@ -103,7 +104,7 @@ export function ButtonLink({
   arrow?: boolean;
 }) {
   return (
-    <Link href={href} className={buttonClass(variant, className)} {...rest}>
+    <HashLink href={href} className={buttonClass(variant, className)} {...rest}>
       {children}
       {arrow ? (
         <Icon
@@ -112,7 +113,7 @@ export function ButtonLink({
           className="transition-transform duration-300 group-hover:translate-x-1"
         />
       ) : null}
-    </Link>
+    </HashLink>
   );
 }
 

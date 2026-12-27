@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
-import { Container, Eyebrow } from "@/components/ui/primitives";
+import { Container } from "@/components/ui/primitives";
 import { Reveal } from "@/components/ui/Reveal";
 import { PageHero } from "@/components/sections/PageHero";
-import { ContactForm } from "@/components/sections/ContactForm";
-import { ContactDetails } from "@/components/sections/ContactDetails";
+import { ContactPanels } from "@/components/sections/ContactPanels";
 import { MapEmbed } from "@/components/sections/MapEmbed";
 
 export const metadata: Metadata = {
@@ -25,17 +24,8 @@ export default function ContactPage() {
       />
 
       <section className="py-24 lg:py-28" aria-label="Contact">
-        <Container className="grid gap-16 lg:grid-cols-12 lg:gap-20">
-          <Reveal className="lg:col-span-7">
-            <Eyebrow>Enquiry form</Eyebrow>
-            <h2 className="mt-5 mb-10 font-serif text-4xl font-medium tracking-tight">Tell us about your project</h2>
-            <ContactForm />
-          </Reveal>
-          <Reveal className="lg:col-span-5">
-            <Eyebrow>Get in touch</Eyebrow>
-            <h2 className="mt-5 mb-8 font-serif text-4xl font-medium tracking-tight">Contact details</h2>
-            <ContactDetails />
-          </Reveal>
+        <Container>
+          <ContactPanels />
         </Container>
       </section>
 

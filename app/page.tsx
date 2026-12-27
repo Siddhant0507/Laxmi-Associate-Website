@@ -1,4 +1,3 @@
-import Link from "next/link";
 import {
   ButtonLink,
   Container,
@@ -7,10 +6,15 @@ import {
   TextLink,
 } from "@/components/ui/primitives";
 import { ArchVisual } from "@/components/ui/ArchVisual";
+import { HashLink } from "@/components/ui/HashLink";
 import { Icon } from "@/components/ui/Icon";
 import { Reveal } from "@/components/ui/Reveal";
 import { ServiceCard } from "@/components/sections/ServiceCard";
+import { ProjectGallery } from "@/components/sections/ProjectGallery";
 import { CtaBand } from "@/components/sections/CtaBand";
+import { ContactPanels } from "@/components/sections/ContactPanels";
+import { MapEmbed } from "@/components/sections/MapEmbed";
+import { sectionHref } from "@/lib/site";
 import {
   featuredServiceIds,
   processSteps,
@@ -29,7 +33,7 @@ export default function HomePage() {
       <Hero />
 
       {/* Introduction */}
-      <section className="py-24 lg:py-32" aria-labelledby="intro-title">
+      <section id="about" className="py-24 lg:py-32" aria-labelledby="intro-title">
         <Container className="grid gap-16 lg:grid-cols-12 lg:gap-20">
           <Reveal className="lg:col-span-5">
             <div className="relative">
@@ -81,7 +85,7 @@ export default function HomePage() {
       </section>
 
       {/* Services */}
-      <section className="bg-ivory py-24 lg:py-32" aria-labelledby="services-title">
+      <section id="services" className="bg-ivory py-24 lg:py-32" aria-labelledby="services-title">
         <Container>
           <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
             <Reveal>
@@ -106,7 +110,7 @@ export default function HomePage() {
       </section>
 
       {/* Regulatory strip */}
-      <section className="relative overflow-hidden bg-charcoal py-24 text-white lg:py-32" aria-labelledby="reg-title">
+      <section id="regulatory-expertise" className="relative overflow-hidden bg-charcoal py-24 text-white lg:py-32" aria-labelledby="reg-title">
         <div className="blueprint-grid-dark absolute inset-0" aria-hidden="true" />
         <Container className="relative">
           <div className="grid gap-14 lg:grid-cols-12">
@@ -165,8 +169,24 @@ export default function HomePage() {
         </Container>
       </section>
 
+      {/* Our work */}
+      <section id="our-work" className="border-t border-charcoal/8 bg-ivory py-24 lg:py-32" aria-labelledby="work-title">
+        <Container>
+          <Reveal>
+            <SectionHeading
+              eyebrow="Our work"
+              title={<span id="work-title">Drawings, designs and planning work.</span>}
+              intro="A selection of architectural drawings, building designs and planning and development work."
+            />
+          </Reveal>
+          <div className="mt-16">
+            <ProjectGallery />
+          </div>
+        </Container>
+      </section>
+
       {/* Process preview */}
-      <section className="border-t border-charcoal/8 bg-beige/60 py-24 lg:py-32" aria-labelledby="process-title">
+      <section id="process" className="border-t border-charcoal/8 bg-beige/60 py-24 lg:py-32" aria-labelledby="process-title">
         <Container>
           <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
             <Reveal>
@@ -201,13 +221,32 @@ export default function HomePage() {
       </section>
 
       <CtaBand />
+
+      {/* Contact */}
+      <section id="contact" className="py-24 lg:py-32" aria-labelledby="contact-title">
+        <Container>
+          <Reveal>
+            <SectionHeading
+              eyebrow="Contact us"
+              title={<span id="contact-title">Let’s talk about your project.</span>}
+              intro="Share a few details about your plot and what you have in mind. We will get back to you to discuss the applicable regulations, approvals and next steps."
+            />
+          </Reveal>
+          <div className="mt-16">
+            <ContactPanels />
+          </div>
+          <Reveal className="mt-24">
+            <MapEmbed className="aspect-[4/3] sm:aspect-[21/9]" />
+          </Reveal>
+        </Container>
+      </section>
     </>
   );
 }
 
 function Hero() {
   return (
-    <section className="relative overflow-hidden bg-ivory" aria-labelledby="hero-title">
+    <section id="home" className="relative overflow-hidden bg-ivory" aria-labelledby="hero-title">
       <div className="blueprint-grid absolute inset-0" aria-hidden="true" />
       <Container className="relative grid items-center gap-16 pt-16 pb-24 lg:grid-cols-12 lg:pt-24 lg:pb-32">
         <div className="lg:col-span-6">
@@ -235,8 +274,8 @@ function Hero() {
             className="animate-fade-up mt-10 flex flex-wrap gap-4"
             style={{ animationDelay: "300ms" }}
           >
-            <ButtonLink href="/contact">Book a Consultation</ButtonLink>
-            <ButtonLink href="/services" variant="outline" arrow={false}>
+            <ButtonLink href={sectionHref("contact")}>Book a Consultation</ButtonLink>
+            <ButtonLink href={sectionHref("services")} variant="outline" arrow={false}>
               Explore Services
             </ButtonLink>
           </div>
@@ -282,13 +321,13 @@ function Hero() {
           </div>
         </div>
       </Container>
-      <Link
-        href="#intro-title"
+      <HashLink
+        href={sectionHref("about")}
         className="absolute bottom-6 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2 text-[10px] uppercase tracking-[0.3em] text-stone transition-colors hover:text-charcoal lg:flex"
       >
         Scroll
         <span className="h-8 w-px bg-charcoal/30" aria-hidden="true" />
-      </Link>
+      </HashLink>
     </section>
   );
 }

@@ -35,14 +35,27 @@ export const site = {
   },
 } as const;
 
+/**
+ * Primary navigation: the single source of truth for the home page sections.
+ *
+ * `id` is the HTML id of the matching <section> in app/page.tsx, listed in
+ * page order. `route` is the in-depth page for that topic, used to highlight
+ * the right item when a visitor is on that page instead of the home page.
+ */
 export const nav = [
-  { href: "/", label: "Home" },
-  { href: "/about", label: "About" },
-  { href: "/services", label: "Services" },
-  { href: "/regulatory-expertise", label: "Regulatory Expertise" },
-  { href: "/projects", label: "Our Work" },
-  { href: "/process", label: "Process" },
+  { id: "home", label: "Home", route: "/" },
+  { id: "about", label: "About", route: "/about" },
+  { id: "services", label: "Services", route: "/services" },
+  { id: "regulatory-expertise", label: "Regulatory Expertise", route: "/regulatory-expertise" },
+  { id: "our-work", label: "Our Work", route: "/projects" },
+  { id: "process", label: "Process", route: "/process" },
+  { id: "contact", label: "Contact", route: "/contact" },
 ] as const;
+
+export type SectionId = (typeof nav)[number]["id"];
+
+/** Link to a home page section. Works from every page of the site. */
+export const sectionHref = (id: SectionId) => `/#${id}` as const;
 
 export const PLACEHOLDER = "To be updated";
 
